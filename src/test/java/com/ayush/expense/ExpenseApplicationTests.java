@@ -239,8 +239,11 @@ class ExpenseApplicationTests {
   }
   @Test
   void dateInputUsesIsoFormat() throws Exception {
-    mvc.perform(get("/transactions/new").with(user(a.getEmail())))
-        .andExpect(status().isOk())
-        .andExpect(xpath("//input[@id='date']/@value").string(LocalDate.now(java.time.ZoneId.of("Asia/Kolkata")).toString()));
+    String html = mvc.perform(get("/transactions/new").with(user(a.getEmail())))
+        .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+    var input = java.util.regex.Pattern.compile("<input[^>]*id=\"date\"[^>]*>").matcher(html);
+    assertTrue(input.find(), "Date input must render");
+    assertTrue(input.group().contains("value=\"" + LocalDate.now(java.time.ZoneId.of("Asia/Kolkata")) + "\""), "Date value must be ISO formatted");
+
   }
 }

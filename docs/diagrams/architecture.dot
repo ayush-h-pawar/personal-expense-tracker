@@ -1,0 +1,12 @@
+digraph architecture {
+ graph [rankdir=TB,bgcolor="white",pad=.3,nodesep=.4,ranksep=.5];
+ node [shape=box,style="rounded,filled",fillcolor="#e7f5ee",color="#237858",fontname="DejaVu Sans",fontsize=12,margin=".18,.12"];
+ edge [color="#426f60",fontname="DejaVu Sans",fontsize=10];
+ browser[label="Browser\nHTML · CSS · vanilla JavaScript · Chart.js"];
+ security[label="Spring Security\nSession authentication · CSRF · BCrypt"];
+ controller[label="Controllers + Thymeleaf\nRoutes · validation results · rendered pages"];
+ service[label="Services\nOwnership checks · account & ledger operations"];
+ repositories[label="Spring Data JPA\nRepositories · filter specifications · pagination"];
+ database[label="MySQL\nAccounts · categories · entries · budgets",shape=cylinder];
+ browser->security[label="HTTPS / HTTP locally"];security->controller;controller->service;service->repositories;repositories->database;
+}

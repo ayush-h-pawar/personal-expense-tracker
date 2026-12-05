@@ -1,0 +1,11 @@
+digraph ER {
+ graph [rankdir=TB,bgcolor="white",pad=.25,nodesep=.5,ranksep=.6];
+ node [shape=record,style=filled,fillcolor="#eef7f2",color="#267859",fontname="DejaVu Sans",fontsize=11];
+ edge [color="#466e60",fontname="DejaVu Sans",fontsize=10];
+ accounts[label="{ACCOUNTS|PK id : BIGINT\l name : VARCHAR(80)\l email : VARCHAR(160), UNIQUE\l password : BCrypt hash\l currency : CHAR code\l demo : BOOLEAN\l}"];
+ categories[label="{CATEGORIES|PK id : BIGINT\lFK user_id : BIGINT\lname : VARCHAR(60)\lUNIQUE(user_id, name)\l}"];
+ entries[label="{ENTRIES|PK id : BIGINT\lFK user_id : BIGINT\lFK category_id : BIGINT\lamount : DECIMAL(15,2)\ltype : INCOME / EXPENSE\ldate : DATE\lpayment_method : VARCHAR(20)\lnotes : VARCHAR(500)\l}"];
+ budgets[label="{BUDGETS|PK id : BIGINT\lFK user_id : BIGINT\lFK category_id : BIGINT, nullable\lmonth : VARCHAR(7)\lamount : DECIMAL(15,2)\l}"];
+ accounts->categories[label="1 : many"]; accounts->entries[label="1 : many"]; accounts->budgets[label="1 : many"];
+ categories->entries[label="1 : many"];categories->budgets[label="1 : many; optional category"];
+}

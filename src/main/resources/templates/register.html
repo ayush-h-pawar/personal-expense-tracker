@@ -1,1 +1,113 @@
-<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Register')}"></head><body class="auth-body"><button class="theme-toggle auth-theme secondary" type="button" aria-label="Switch theme">☼</button><main class="auth-layout"><section class="auth-story"><a class="brand" href="/login"><span class="brand-icon">↗</span><span>expense<span class="brand-dot">.</span></span></a><div class="story-main"><span class="eyebrow">YOUR MONEY. YOUR MOMENTUM.</span><h1>A clearer picture.<br>A brighter <em>future.</em></h1><p>Make sense of your spending, build better habits,<br>and put your money where your life is.</p><div class="preview-card"><div class="row"><span>Your financial clarity</span><span class="pill">↗ In control</span></div><small>A LITTLE PROGRESS, EVERY DAY</small><div class="preview-number">₹1,25,000<span>.00</span></div><div class="sparkbars"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="row"><small>Illustrative balance</small><span class="green">Built around you ↗</span></div></div><div class="trust"><span>✓ Simple by design</span><span>✓ Private by default</span></div></div><small class="story-bottom">LESS GUESSWORK. MORE LIVING.</small></section><section class="auth-panel"><div class="auth-form"><span class="eyebrow">A FRESH START</span><h2>Make space for your goals.</h2><p class="muted">Create your free personal finance workspace.</p><form th:action="@{/register}" method="post" th:object="${form}" class="stack"><div th:replace="~{fragments :: formErrors}"></div><div class="floating"><input id="name" th:field="*{name}" placeholder=" " required maxlength="80" autocomplete="name"><label for="name">Full name</label></div><div class="floating"><input id="email" th:field="*{email}" type="email" placeholder=" " required maxlength="160" autocomplete="email"><label for="email">Email address</label></div><div class="floating password-wrap"><input id="password" name="password" type="password" placeholder=" " required minlength="8" maxlength="72" autocomplete="new-password"><label for="password">Password (8–72 characters)</label><button class="password-toggle" type="button" aria-label="Show password">◉</button></div><div th:replace="~{fragments :: currency(${form.currency})}"></div><button class="primary">Create account <span>↗</span></button><small>Your account starts empty, with categories ready to use.</small></form><p class="auth-link">Already have an account? <a th:href="@{/login}">Sign in →</a></p></div><footer th:replace="~{fragments :: footer}"></footer></section></main></body></html>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Register')}"></head>
+  <body class="auth-body">
+    <button
+      class="theme-toggle auth-theme secondary"
+      type="button"
+      aria-label="Switch theme"
+    >
+      ☼
+    </button>
+    <main class="auth-layout">
+      <section class="auth-story">
+        <a class="brand" href="/login"
+          ><span class="brand-icon">↗︎</span
+          ><span>expense<span class="brand-dot">.</span></span></a
+        >
+        <div class="story-main">
+          <span class="eyebrow">YOUR MONEY. YOUR MOMENTUM.</span>
+          <h1>A clearer picture.<br />A brighter <em>future.</em></h1>
+          <p>
+            Make sense of your spending, build better habits,<br />and put your
+            money where your life is.
+          </p>
+          <div class="preview-card">
+            <div class="row">
+              <span>Your financial clarity</span
+              ><span class="pill">↗︎ In control</span>
+            </div>
+            <small>A LITTLE PROGRESS, EVERY DAY</small>
+            <div class="preview-number">₹1,25,000<span>.00</span></div>
+            <div class="sparkbars">
+              <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b
+              ><b></b><b></b><b></b>
+            </div>
+            <div class="row">
+              <small>Illustrative balance</small
+              ><span class="green">Built around you ↗︎</span>
+            </div>
+          </div>
+          <div class="trust">
+            <span>✓ Simple by design</span><span>✓ Private by default</span>
+          </div>
+        </div>
+        <small class="story-bottom">LESS GUESSWORK. MORE LIVING.</small>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-form">
+          <span class="eyebrow">A FRESH START</span>
+          <h2>Make space for your goals.</h2>
+          <p class="muted">Create your free personal finance workspace.</p>
+          <form
+            th:action="@{/register}"
+            method="post"
+            th:object="${form}"
+            class="stack"
+          >
+            <div th:replace="~{fragments :: formErrors}"></div>
+            <div class="floating">
+              <input
+                id="name"
+                th:field="*{name}"
+                placeholder=" "
+                required
+                maxlength="80"
+                autocomplete="name"
+              /><label for="name">Full name</label>
+            </div>
+            <div class="floating">
+              <input
+                id="email"
+                th:field="*{email}"
+                type="email"
+                placeholder=" "
+                required
+                maxlength="160"
+                autocomplete="email"
+              /><label for="email">Email address</label>
+            </div>
+            <div class="floating password-wrap">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder=" "
+                required
+                minlength="8"
+                maxlength="72"
+                autocomplete="new-password"
+              /><label for="password">Password (8–72 characters)</label
+              ><button
+                class="password-toggle"
+                type="button"
+                aria-label="Show password"
+              >
+                ◉
+              </button>
+            </div>
+            <div th:replace="~{fragments :: currency(${form.currency})}"></div>
+            <button class="primary">Create account <span>↗︎</span></button
+            ><small
+              >Your account starts empty, with categories ready to use.</small
+            >
+          </form>
+          <p class="auth-link">
+            Already have an account? <a th:href="@{/login}">Sign in →</a>
+          </p>
+        </div>
+        <footer th:replace="~{fragments :: footer}"></footer>
+      </section>
+    </main>
+  </body>
+</html>

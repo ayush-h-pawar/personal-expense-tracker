@@ -1,1 +1,212 @@
-<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Overview')}"></head><body th:attr="data-currency=${account.currency}"><div th:replace="~{fragments :: mobile}"></div><aside th:replace="~{fragments :: sidebar}"></aside><main class="main"><div th:replace="~{fragments :: alerts}"></div><header class="page-header"><div><span class="eyebrow">YOUR FINANCIAL SNAPSHOT</span><h1>Good to see you, <span th:text="${#strings.arraySplit(account.name,' ')[0]}"></span><span class="green">.</span></h1><p class="muted">A little clarity for your everyday decisions.</p></div><a class="primary" th:href="@{/transactions/new}">＋ Add expense</a></header><section class="stats"><article class="stat balance"><div class="row"><span>Total balance</span><i class="bi bi-wallet2"></i></div><h2 class="money counter" th:attr="data-value=${balance}" th:text="${balance}"></h2><small>Income minus expenses · all time</small></article><article class="stat"><div class="row"><span>Total income</span><span class="stat-icon green">↙</span></div><h2 class="money counter" th:attr="data-value=${income}" th:text="${income}"></h2><small>Every step forward counts</small></article><article class="stat"><div class="row"><span>Total expenses</span><span class="stat-icon orange">↗</span></div><h2 class="money counter" th:attr="data-value=${expense}" th:text="${expense}"></h2><small>Your spending · all time</small></article><article class="stat"><div class="row"><span>This month</span><i class="bi bi-calendar3"></i></div><h2 class="money counter" th:attr="data-value=${monthExpense}" th:text="${monthExpense}"></h2><small>Current month expenses</small></article></section><section class="charts"><article class="card"><div class="card-heading"><div><h3>Money in motion</h3><p>Income and expenses over the last 6 months</p></div><span class="badge">6 MONTHS</span></div><div class="chart-container"><canvas id="trendChart" aria-label="Monthly income and expenses" role="img"></canvas><p class="chart-fallback" hidden>Chart could not load. Your totals and transactions remain available.</p></div></article><article class="card"><div class="card-heading"><div><h3>Where it goes</h3><p>This month's spending by category</p></div><i class="bi bi-pie-chart"></i></div><div class="chart-container"><canvas id="categoryChart" aria-label="Spending by category" role="img"></canvas><p id="categoryEmpty" class="chart-empty" hidden>No expenses this month.<br>Your spending story starts here.</p></div></article></section><article class="card"><div class="card-heading"><div><h3>The latest activity</h3><p>Your most recent transactions, at a glance</p></div><a th:href="@{/transactions}">View all →</a></div><div th:if="${#lists.isEmpty(recent)}" class="empty"><span>↗</span><h3>Your story starts here</h3><p>Add your first income or expense to see it here.</p><a class="secondary" th:href="@{/transactions/new(type='INCOME')}">＋ Add income</a></div><div th:unless="${#lists.isEmpty(recent)}" th:with="entries=${recent}"><div class="table-wrap"><table><thead><tr><th>Transaction</th><th>Date</th><th>Payment</th><th class="align-right">Amount</th><th>Actions</th></tr></thead><tbody><tr th:each="e:${entries}"><td><div class="transaction-name"><span class="transaction-icon" th:text="${e.type == 'INCOME' ? '↙' : '↗'}"></span><div><strong th:text="${categoryNames[e.categoryId]}"></strong><small th:text="${#strings.isEmpty(e.notes) ? e.type : e.notes}"></small></div></div></td><td th:text="${e.date}"></td><td><span class="badge" th:text="${e.paymentMethod}"></span></td><td class="align-right" th:classappend="${e.type == 'INCOME' ? 'green' : ''}"><span th:text="${e.type == 'INCOME' ? '+' : '−'}"></span><span class="money" th:attr="data-value=${e.amount}" th:text="${e.amount}"></span></td><td><div class="actions"><a class="icon-button" th:href="@{/transactions/{id}/edit(id=${e.id})}" title="Edit transaction" aria-label="Edit transaction">✎</a><form th:action="@{/transactions/{id}/delete(id=${e.id})}" method="post" class="confirm-delete"><button class="icon-button danger" title="Delete transaction" aria-label="Delete transaction">×</button></form></div></td></tr></tbody></table></div></div></article><footer th:replace="~{fragments :: footer}"></footer></main><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script><script th:inline="javascript">window.chartData={labels:/*[[${chartLabels}]]*/[],income:/*[[${chartIncome}]]*/[],expenses:/*[[${chartExpenses}]]*/[],categories:/*[[${chartCategories}]]*/[],amounts:/*[[${chartAmounts}]]*/[]};</script></body></html>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Overview')}"></head>
+  <body th:attr="data-currency=${account.currency}">
+    <div th:replace="~{fragments :: mobile}"></div>
+    <aside th:replace="~{fragments :: sidebar}"></aside>
+    <main class="main">
+      <div th:replace="~{fragments :: alerts}"></div>
+      <header class="page-header">
+        <div>
+          <span class="eyebrow">YOUR FINANCIAL SNAPSHOT</span>
+          <h1>
+            Good to see you,
+            <span th:text="${#strings.arraySplit(account.name,' ')[0]}"></span
+            ><span class="green">.</span>
+          </h1>
+          <p class="muted">A little clarity for your everyday decisions.</p>
+        </div>
+        <a class="primary" th:href="@{/transactions/new}">＋ Add expense</a>
+      </header>
+      <section class="stats">
+        <article class="stat balance">
+          <div class="row">
+            <span>Total balance</span><i class="bi bi-wallet2"></i>
+          </div>
+          <h2
+            class="money counter"
+            th:attr="data-value=${balance}"
+            th:text="${balance}"
+          ></h2>
+          <small>Income minus expenses · all time</small>
+        </article>
+        <article class="stat">
+          <div class="row">
+            <span>Total income</span><span class="stat-icon green">↙︎</span>
+          </div>
+          <h2
+            class="money counter"
+            th:attr="data-value=${income}"
+            th:text="${income}"
+          ></h2>
+          <small>Every step forward counts</small>
+        </article>
+        <article class="stat">
+          <div class="row">
+            <span>Total expenses</span><span class="stat-icon orange">↗︎</span>
+          </div>
+          <h2
+            class="money counter"
+            th:attr="data-value=${expense}"
+            th:text="${expense}"
+          ></h2>
+          <small>Your spending · all time</small>
+        </article>
+        <article class="stat">
+          <div class="row">
+            <span>This month</span><i class="bi bi-calendar3"></i>
+          </div>
+          <h2
+            class="money counter"
+            th:attr="data-value=${monthExpense}"
+            th:text="${monthExpense}"
+          ></h2>
+          <small>Current month expenses</small>
+        </article>
+      </section>
+      <section class="charts">
+        <article class="card">
+          <div class="card-heading">
+            <div>
+              <h3>Money in motion</h3>
+              <p>Income and expenses over the last 6 months</p>
+            </div>
+            <span class="badge">6 MONTHS</span>
+          </div>
+          <div class="chart-container">
+            <canvas
+              id="trendChart"
+              aria-label="Monthly income and expenses"
+              role="img"
+            ></canvas>
+            <p class="chart-fallback" hidden>
+              Chart could not load. Your totals and transactions remain
+              available.
+            </p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-heading">
+            <div>
+              <h3>Where it goes</h3>
+              <p>This month's spending by category</p>
+            </div>
+            <i class="bi bi-pie-chart"></i>
+          </div>
+          <div class="chart-container">
+            <canvas
+              id="categoryChart"
+              aria-label="Spending by category"
+              role="img"
+            ></canvas>
+            <p id="categoryEmpty" class="chart-empty" hidden>
+              No expenses this month.<br />Your spending story starts here.
+            </p>
+          </div>
+        </article>
+      </section>
+      <article class="card">
+        <div class="card-heading">
+          <div>
+            <h3>The latest activity</h3>
+            <p>Your most recent transactions, at a glance</p>
+          </div>
+          <a th:href="@{/transactions}">View all →</a>
+        </div>
+        <div th:if="${#lists.isEmpty(recent)}" class="empty">
+          <span>↗︎</span>
+          <h3>Your story starts here</h3>
+          <p>Add your first income or expense to see it here.</p>
+          <a class="secondary" th:href="@{/transactions/new(type='INCOME')}"
+            >＋ Add income</a
+          >
+        </div>
+        <div th:unless="${#lists.isEmpty(recent)}" th:with="entries=${recent}">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction</th>
+                  <th>Date</th>
+                  <th>Payment</th>
+                  <th class="align-right">Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="e:${entries}">
+                  <td>
+                    <div class="transaction-name">
+                      <span
+                        class="transaction-icon"
+                        th:text="${e.type == 'INCOME' ? '↙︎' : '↗︎'}"
+                      ></span>
+                      <div>
+                        <strong
+                          th:text="${categoryNames[e.categoryId]}"
+                        ></strong
+                        ><small
+                          th:text="${#strings.isEmpty(e.notes) ? e.type : e.notes}"
+                        ></small>
+                      </div>
+                    </div>
+                  </td>
+                  <td th:text="${e.date}"></td>
+                  <td>
+                    <span class="badge" th:text="${e.paymentMethod}"></span>
+                  </td>
+                  <td
+                    class="align-right"
+                    th:classappend="${e.type == 'INCOME' ? 'green' : ''}"
+                  >
+                    <span th:text="${e.type == 'INCOME' ? '+' : '−'}"></span
+                    ><span
+                      class="money"
+                      th:attr="data-value=${e.amount}"
+                      th:text="${e.amount}"
+                    ></span>
+                  </td>
+                  <td>
+                    <div class="actions">
+                      <a
+                        class="icon-button"
+                        th:href="@{/transactions/{id}/edit(id=${e.id})}"
+                        title="Edit transaction"
+                        aria-label="Edit transaction"
+                        >✎</a
+                      >
+                      <form
+                        th:action="@{/transactions/{id}/delete(id=${e.id})}"
+                        method="post"
+                        class="confirm-delete"
+                      >
+                        <button
+                          class="icon-button danger"
+                          title="Delete transaction"
+                          aria-label="Delete transaction"
+                        >
+                          ×
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+      <footer th:replace="~{fragments :: footer}"></footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script th:inline="javascript">
+      window.chartData = {
+        labels: /*[[${chartLabels}]]*/ [],
+        income: /*[[${chartIncome}]]*/ [],
+        expenses: /*[[${chartExpenses}]]*/ [],
+        categories: /*[[${chartCategories}]]*/ [],
+        amounts: /*[[${chartAmounts}]]*/ [],
+      };
+    </script>
+  </body>
+</html>

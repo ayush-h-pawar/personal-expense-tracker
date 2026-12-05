@@ -1,1 +1,91 @@
-<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Profile')}"></head><body th:attr="data-currency=${account.currency}"><div th:replace="~{fragments :: mobile}"></div><aside th:replace="~{fragments :: sidebar}"></aside><main class="main"><div th:replace="~{fragments :: alerts}"></div><header class="page-header"><div><span class="eyebrow">MAKE YOURSELF AT HOME</span><h1>Your profile<span class="green">.</span></h1><p class="muted">The details that make this space yours.</p></div></header><section class="profile-grid"><article class="card"><h3>Personal details</h3><p class="muted" th:text="${account.email}"></p><form th:action="@{/profile}" method="post" class="stack"><div><label for="name">Full name</label><input id="name" name="name" th:value="${account.name}" required maxlength="80"></div><div th:replace="~{fragments :: currency(${account.currency})}"></div><div class="info-box">Timezone: Asia/Kolkata (India Standard Time)</div><button class="primary" th:disabled="${account.demo}">Save changes ↗</button></form></article><article class="card"><h3>Keep your account secure</h3><p class="muted">Changing your password signs you out of this session.</p><form th:action="@{/profile/password}" method="post" class="stack"><div><label for="currentPassword">Current password</label><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" required></div><div><label for="newPassword">New password</label><input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div><div><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></div><button class="secondary" th:disabled="${account.demo}">Update password</button></form></article></section><footer th:replace="~{fragments :: footer}"></footer></main></body></html>
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head th:replace="~{fragments :: head('Profile')}"></head>
+  <body th:attr="data-currency=${account.currency}">
+    <div th:replace="~{fragments :: mobile}"></div>
+    <aside th:replace="~{fragments :: sidebar}"></aside>
+    <main class="main">
+      <div th:replace="~{fragments :: alerts}"></div>
+      <header class="page-header">
+        <div>
+          <span class="eyebrow">MAKE YOURSELF AT HOME</span>
+          <h1>Your profile<span class="green">.</span></h1>
+          <p class="muted">The details that make this space yours.</p>
+        </div>
+      </header>
+      <section class="profile-grid">
+        <article class="card">
+          <h3>Personal details</h3>
+          <p class="muted" th:text="${account.email}"></p>
+          <form th:action="@{/profile}" method="post" class="stack">
+            <div>
+              <label for="name">Full name</label
+              ><input
+                id="name"
+                name="name"
+                th:value="${account.name}"
+                required
+                maxlength="80"
+              />
+            </div>
+            <div
+              th:replace="~{fragments :: currency(${account.currency})}"
+            ></div>
+            <div class="info-box">
+              Timezone: Asia/Kolkata (India Standard Time)
+            </div>
+            <button class="primary" th:disabled="${account.demo}">
+              Save changes ↗︎
+            </button>
+          </form>
+        </article>
+        <article class="card">
+          <h3>Keep your account secure</h3>
+          <p class="muted">
+            Changing your password signs you out of this session.
+          </p>
+          <form th:action="@{/profile/password}" method="post" class="stack">
+            <div>
+              <label for="currentPassword">Current password</label
+              ><input
+                id="currentPassword"
+                name="currentPassword"
+                type="password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <div>
+              <label for="newPassword">New password</label
+              ><input
+                id="newPassword"
+                name="newPassword"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="72"
+                required
+              />
+            </div>
+            <div>
+              <label for="confirmPassword">Confirm new password</label
+              ><input
+                id="confirmPassword"
+                name="confirmPassword"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="72"
+                required
+              />
+            </div>
+            <button class="secondary" th:disabled="${account.demo}">
+              Update password
+            </button>
+          </form>
+        </article>
+      </section>
+      <footer th:replace="~{fragments :: footer}"></footer>
+    </main>
+  </body>
+</html>

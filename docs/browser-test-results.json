@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-05T15:07:57.703Z",
+  "checks": [
+    "Login currency default, search and ISO list",
+    "Registration, login, empty private account",
+    "Income creation and INR grouping",
+    "Expense add and edit",
+    "Search, payment filter and filtered CSV download",
+    "Expense deletion",
+    "Budget creation, update and deletion",
+    "Profile, currency, password change, reauthentication and logout",
+    "One-click demo and rendered Chart.js charts",
+    "Light/dark theme persistence",
+    "Pagination, type filter and amount sort",
+    "Demo profile protection",
+    "Responsive mobile layout and navigation across all workspace pages"
+  ],
+  "consoleErrors": [],
+  "screenshots": 16
+}

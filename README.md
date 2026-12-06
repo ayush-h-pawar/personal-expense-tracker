@@ -1,6 +1,5 @@
 # Personal Expense Tracker
 
-> **Work-in-progress checkpoint — paused at the user’s request on 4 December 2026.** The Java build and 17 MySQL integration tests passed. Browser verification is incomplete; only the first five screenshots exist. PDF, DOCX and final ZIP are not yet generated. Later screenshot and document links below are planned deliverables. See [RESUME.md](RESUME.md) for the exact continuation point.
 
 ![Java 17](https://img.shields.io/badge/Java-17-orange) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.7-6DB33F) ![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1) ![Thymeleaf](https://img.shields.io/badge/UI-Thymeleaf-005F0F)
 
@@ -158,7 +157,7 @@ The complete gallery in [`docs/screenshots`](docs/screenshots) covers registrati
 
 ## Verification
 
-The delivered source was built on Java 17 against MySQL 8.4.7. See [`docs/TESTING.md`](docs/TESTING.md) for the recorded results and [`docs/browser-test-results.json`](docs/browser-test-results.json) for browser checks. CI runs the Java suite on pushes and pull requests; its configuration is included without claiming a hosted run has completed.
+The delivered source was built on Java 17 against MySQL 8.4.7. See [`docs/TESTING.md`](docs/TESTING.md) for the recorded results and [`docs/browser-test-results.json`](docs/browser-test-results.json) for browser checks. The Java/MySQL GitHub Actions run passed on the tested source commit. CI runs the suite again on pushes and pull requests.
 
 ## Deployment considerations and future scope
 
